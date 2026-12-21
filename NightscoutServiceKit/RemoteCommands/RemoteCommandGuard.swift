@@ -275,8 +275,9 @@ final class RemoteCommandGate {
         let history: [DoseEntry]
         let inProgress: DoseEntry?
         do {
-            history = try await treatmentSource.getBoluses(start: now.addingTimeInterval(-RemoteCommandGuard.lookbackInterval))
+            // A bolus that ends between the reads is in the history
             inProgress = try await treatmentSource.bolusInProgress()
+            history = try await treatmentSource.getBoluses(start: now.addingTimeInterval(-RemoteCommandGuard.lookbackInterval))
         } catch {
             throw RemoteCommandGuardError.historyUnavailable
         }

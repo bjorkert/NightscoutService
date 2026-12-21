@@ -601,4 +601,18 @@ class RemoteCommandGateTests: XCTestCase {
         other.metadata = DoseMetadata(origin: .remote, remoteRequest: RemoteRequest(serviceIdentifier: "NightscoutService", requestId: "other"))
         XCTAssertFalse(RemoteCommandGate.shows(other, accepted: accepted))
     }
+
+    func testAcceptedBolus_DroppedWhenPumpShowsItInProgressByRequest() async throws {
+        let request = RemoteRequest(serviceIdentifier: "NightscoutService", requestId: "request")
+        let sentAt = Date().addingTimeInterval(-60)
+        try await gate.deliverBolus(amountInUnits: 1.04, request: request, context: context(sentAt: sentAt), treatmentSource: source) {}
+        let acceptedAt = try XCTUnwrap(gate.acceptedRemoteBolus?.startDate)
+
+        // The pump rounds down and reports the bolus in progress with the stored metadata
+        source.inProgress = DoseEntry(type: .bolus, startDate: acceptedAt.addingTimeInterval(-1), value: 1.0, unit: .units, metadata: DoseMetadata(origin: .remote, remoteRequest: request), isMutable: true)
+
+        // 1 U counted once is below 20 % of 6 U; with the accepted 1.04 U it is not
+        try await gate.deliverBolus(amountInUnits: 6, request: nil, context: context(sentAt: sentAt), treatmentSource: source) {}
+        XCTAssertEqual(gate.acceptedRemoteBolus?.programmedUnits, 6)
+    }
 }
