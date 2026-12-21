@@ -179,8 +179,22 @@ extension StoredDosingDecision {
                                    enacted: automaticDoseDecision?.loopStatusEnacted,
                                    failureReason: automaticDoseDecision?.loopStatusFailureReason,
                                    failureCode: automaticDoseDecision?.errors.first?.id,
-                                   algorithmExperiments: (automaticDoseDecision?.algorithmExperiments ?? algorithmExperiments)?.map { $0.jsonObject }),
+                                   algorithmExperiments: (automaticDoseDecision?.algorithmExperiments ?? algorithmExperiments)?.map { $0.jsonObject },
+                                   build: loopStatusBuild),
             overrideStatus: overrideStatus)
+    }
+
+    var loopStatusBuild: [String: String]? {
+        guard let build = controllerStatus?.build else {
+            return nil
+        }
+        return [
+            "version": build.version,
+            "buildNumber": build.buildNumber,
+            "workspaceBranch": build.workspaceBranch,
+            "workspaceRevision": build.workspaceRevision,
+            "buildDate": build.buildDate,
+        ].compactMapValues { $0 }
     }
     
 }
