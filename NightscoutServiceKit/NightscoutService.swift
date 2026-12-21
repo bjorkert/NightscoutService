@@ -31,6 +31,8 @@ public final class NightscoutService: Service {
 
     public weak var remoteDataServiceDelegate: RemoteDataServiceDelegate?
 
+    let remoteCommandGate = RemoteCommandGate()
+
     public var siteURL: URL? {
         didSet {
             lockedUploader.value = nil
@@ -603,30 +605,36 @@ extension NightscoutService: RemoteCommandSourceV1Delegate {
                 
             case .bolusEntry(let bolusCommand):
                 commandType = .bolus
-                let request = DoseMetadata.RemoteRequest(
+                let request = RemoteRequest(
                     serviceIdentifier: pluginIdentifier,
                     requestId: remoteNotification.id,
                     requester: remoteNotification.enteredBy,
                     requestedAt: bolusCommand.sentAt
                 )
-                try await self.serviceDelegate?.deliverRemoteBolus(
+                try await remoteCommandGate.deliverBolus(
                     amountInUnits: bolusCommand.amountInUnits,
-                    decisionId: nil,
                     request: request,
-                    context: remoteCommandContext(sentAt: bolusCommand.sentAt, knownThroughId: bolusCommand.knownThroughId)
-                )
+                    context: remoteCommandContext(sentAt: bolusCommand.sentAt, knownThroughId: bolusCommand.knownThroughId),
+                    treatmentSource: remoteDataServiceDelegate
+                ) {
+                    try await self.serviceDelegate?.deliverRemoteBolus(amountInUnits: bolusCommand.amountInUnits, decisionId: nil, request: request)
+                }
                 success = true
                 message = String(format: "Bolus of %.2f units delivered successfully", bolusCommand.amountInUnits)
                 
             case .carbsEntry(let carbCommand):
                 commandType = .carbs
-                try await self.serviceDelegate?.deliverRemoteCarbs(
-                    amountInGrams: carbCommand.amountInGrams,
-                    absorptionTime: carbCommand.absorptionTime,
-                    foodType: carbCommand.foodType,
-                    startDate: carbCommand.startDate,
-                    context: remoteCommandContext(sentAt: carbCommand.sentAt, knownThroughId: carbCommand.knownThroughId)
-                )
+                try await remoteCommandGate.deliverCarbs(
+                    context: remoteCommandContext(sentAt: carbCommand.sentAt, knownThroughId: carbCommand.knownThroughId),
+                    treatmentSource: remoteDataServiceDelegate
+                ) {
+                    try await self.serviceDelegate?.deliverRemoteCarbs(
+                        amountInGrams: carbCommand.amountInGrams,
+                        absorptionTime: carbCommand.absorptionTime,
+                        foodType: carbCommand.foodType,
+                        startDate: carbCommand.startDate
+                    )
+                }
                 success = true
                 message = String(format: "Carbs entry of %.1f g delivered successfully", carbCommand.amountInGrams)
             }

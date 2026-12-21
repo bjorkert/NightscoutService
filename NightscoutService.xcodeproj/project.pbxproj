@@ -29,6 +29,8 @@
 		A934B61A2358F5FC00949C8B /* TemporaryScheduleOverride.swift in Sources */ = {isa = PBXBuildFile; fileRef = A934B6192358F5FC00949C8B /* TemporaryScheduleOverride.swift */; };
 		A941B08729BCB87500F91340 /* RemoteCommandSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941B08629BCB87500F91340 /* RemoteCommandSource.swift */; };
 		A941B08929BCB99C00F91340 /* RemoteCommandValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941B08829BCB99C00F91340 /* RemoteCommandValidator.swift */; };
+		77BB5322E3BC4AC7AA2E27CF /* RemoteCommandGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E2C6E8B5CC43C9912FAE11 /* RemoteCommandGuard.swift */; };
+		745736AF9F9E443EA2417282 /* RemoteCommandGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0337E499FCDC41208CBA8728 /* RemoteCommandGuardTests.swift */; };
 		A941B09029BD4A9E00F91340 /* CarbRemoteNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941B08B29BD4A9D00F91340 /* CarbRemoteNotification.swift */; };
 		A941B09129BD4A9E00F91340 /* BolusRemoteNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941B08C29BD4A9D00F91340 /* BolusRemoteNotification.swift */; };
 		A941B09229BD4A9F00F91340 /* OverrideCancelRemoteNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = A941B08D29BD4A9E00F91340 /* OverrideCancelRemoteNotification.swift */; };
@@ -170,6 +172,8 @@
 		A934B6192358F5FC00949C8B /* TemporaryScheduleOverride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryScheduleOverride.swift; sourceTree = "<group>"; };
 		A941B08629BCB87500F91340 /* RemoteCommandSource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RemoteCommandSource.swift; sourceTree = "<group>"; };
 		A941B08829BCB99C00F91340 /* RemoteCommandValidator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RemoteCommandValidator.swift; sourceTree = "<group>"; };
+		36E2C6E8B5CC43C9912FAE11 /* RemoteCommandGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandGuard.swift; sourceTree = "<group>"; };
+		0337E499FCDC41208CBA8728 /* RemoteCommandGuardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandGuardTests.swift; sourceTree = "<group>"; };
 		A941B08B29BD4A9D00F91340 /* CarbRemoteNotification.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CarbRemoteNotification.swift; sourceTree = "<group>"; };
 		A941B08C29BD4A9D00F91340 /* BolusRemoteNotification.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BolusRemoteNotification.swift; sourceTree = "<group>"; };
 		A941B08D29BD4A9E00F91340 /* OverrideCancelRemoteNotification.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OverrideCancelRemoteNotification.swift; sourceTree = "<group>"; };
@@ -337,6 +341,7 @@
 				A941B09629BD4ACA00F91340 /* CarbRemoteNotificationTestCase.swift */,
 				A95F887426C694E900D8A009 /* OTPManagerTestCase.swift */,
 				6A78C3FC6FDFF02B87E2B6FF /* RemoteCommandValidatorTestCase.swift */,
+				0337E499FCDC41208CBA8728 /* RemoteCommandGuardTests.swift */,
 				5B1D0E3B2F1C4A7E00C0FFEE /* ObjectIdCacheTestCase.swift */,
 				A941B09729BD4ACA00F91340 /* OverrideCancelRemoteNotificationTestCase.swift */,
 				A941B09829BD4ACA00F91340 /* OverrideRemoteNotificationTestCase.swift */,
@@ -406,6 +411,7 @@
 				657F99DD2F0BC17B00F732BD /* RemoteNotificationResponseManager.swift */,
 				A9AA6E5729EB06AA008FFA78 /* Actions */,
 				A941B08629BCB87500F91340 /* RemoteCommandSource.swift */,
+				36E2C6E8B5CC43C9912FAE11 /* RemoteCommandGuard.swift */,
 				A98A0C1F29C71E8F0067DE0F /* V1 */,
 				A99A117629AA3427007919CE /* Validators */,
 			);
@@ -748,6 +754,7 @@
 				A941B09429BD4A9F00F91340 /* OverrideRemoteNotification.swift in Sources */,
 				C1E703642506BE9400DAB534 /* ObjectIdCache.swift in Sources */,
 				A941B08929BCB99C00F91340 /* RemoteCommandValidator.swift in Sources */,
+				77BB5322E3BC4AC7AA2E27CF /* RemoteCommandGuard.swift in Sources */,
 				C1398D2027C41E3D00416AD6 /* ProfileSet.swift in Sources */,
 				A9AA6E6329EB07D7008FFA78 /* Action.swift in Sources */,
 				A99A115E29AA28EE007919CE /* RemoteCommandSourceV1.swift in Sources */,
@@ -780,6 +787,7 @@
 				A941B09B29BD4ACA00F91340 /* OverrideCancelRemoteNotificationTestCase.swift in Sources */,
 				A95F887526C694E900D8A009 /* OTPManagerTestCase.swift in Sources */,
 				274558628157AD71CB8991FE /* RemoteCommandValidatorTestCase.swift in Sources */,
+				745736AF9F9E443EA2417282 /* RemoteCommandGuardTests.swift in Sources */,
 				5B1D0E3A2F1C4A7E00C0FFEE /* ObjectIdCacheTestCase.swift in Sources */,
 				70FF0FC9AA94F041D23350F9 /* ProfileContentTests.swift in Sources */,
 				C3A1D7E52F1B4A0E00A1B2C3 /* OverrideTreatmentTests.swift in Sources */,
